@@ -4,7 +4,6 @@ Provides health check, document storage, and project management with SQLite pers
 """
 import base64
 import binascii
-import io
 import os
 import json
 import re
@@ -27,8 +26,9 @@ from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from cryptography.fernet import Fernet, InvalidToken
-from pypdf import PdfReader
 from werkzeug.middleware.proxy_fix import ProxyFix
+
+from pdf_sandbox import PdfSandboxError, count_pdf_pages
 
 app = Flask(__name__)
 
@@ -983,8 +983,8 @@ def _compile_latex_project(files, main_file, engine):
 
         pdf_bytes = pdf_path.read_bytes()
         try:
-            page_count = len(PdfReader(io.BytesIO(pdf_bytes), strict=False).pages)
-        except Exception as error:
+            page_count = count_pdf_pages(pdf_bytes)
+        except PdfSandboxError as error:
             app.logger.error("Compiler produced an unreadable PDF: %s", error)
             raise LatexCompilationFailed(
                 f"{log}\nThe compiler produced an unreadable PDF."
