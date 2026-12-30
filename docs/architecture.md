@@ -71,6 +71,12 @@ These controls do not turn the shared service into a hostile-workload sandbox.
 It has no user authentication or per-user storage/credential isolation.
 See [configuration](configuration.md) for actual limits and deployment precautions.
 
+The page count comes from pypdf in [pdf_sandbox.py](../backend/pdf_sandbox.py), because
+a project can shape the compiled PDF. Each count runs in a new process with an empty
+environment. Before reading the PDF, that process gives up new files, sockets, and child
+processes, and accepts limits of 20 seconds of CPU, 1 GiB of memory (Linux only), and
+8 MiB of output. The parent stops it after 30 seconds. The API process never imports pypdf.
+
 ## Repository map
 
 | Path | Responsibility |
@@ -81,6 +87,7 @@ See [configuration](configuration.md) for actual limits and deployment precautio
 | `frontend/index.html`, `frontend/styles.css` | UI structure and styles |
 | `frontend/nginx.conf`, `frontend/Dockerfile` | Static serving, proxying, and frontend image |
 | `backend/app.py` | Flask routes, SQLite schema, token handling, and compilation |
+| `backend/pdf_sandbox.py` | Page counting in a locked-down process |
 | `backend/test_app.py` | API, persistence, validation, and mocked compiler/GitHub tests |
 | `backend/requirements.txt`, `backend/Dockerfile` | Python dependencies and Linux TeX toolchain |
 | `backend/entrypoint.sh` | Data-directory ownership and dropping to `appuser` |

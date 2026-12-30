@@ -7,6 +7,7 @@ Read this file before editing. Use [Contributing](CONTRIBUTING.md) and the
 
 - `frontend/`: static HTML/CSS/vanilla JavaScript, a textarea editor, PDF.js, and JSZip.
 - `backend/app.py`: Flask routes, SQLite projects, encrypted PAT storage, TeX compilation.
+- `backend/pdf_sandbox.py`: the only place that parses PDFs, in a locked-down process.
 - `backend/test_app.py`: pytest API/validation tests with temporary databases and mocks.
 - `frontend/latex-warnings.js`, `frontend/test-warnings.js`: warning parser and Node tests.
 - `docker-compose.yml`, `.env.example`, service Dockerfiles: deployment and configuration.
